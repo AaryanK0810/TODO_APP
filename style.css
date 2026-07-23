@@ -1,0 +1,153 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f1f3f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:450px;
+    background: white;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:20px;
+}
+
+
+
+header{
+    text-align:center;
+    margin-bottom:20px;
+    background: yellow;
+}
+
+header h2{
+    color:#202124;
+    margin-bottom:5px;
+}
+
+header i{
+    color:rgb(26, 175, 26);
+    padding-right:10px;
+}
+
+#date{
+    color:gray;
+    font-size:14px;
+}
+
+
+
+.input-group{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.form-control{
+    flex:1;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    outline:none;
+}
+
+#addTaskButton{
+    background:#fbbc04;
+    color:black;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#addTaskButton:hover{
+    background:#f9ab00;
+}
+
+
+.filter-container{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.filter{
+    padding:6px 12px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.filter:hover{
+    background:#f1f3f4;
+}
+
+.filter.active{
+    
+    color:black;
+}
+
+
+
+#taskList{
+    list-style:none;
+}
+
+#taskList li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px;
+    margin-bottom:10px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    background:#fffde7;
+}
+
+
+
+.empty-hidden{
+    text-align:center;
+    color:gray;
+    padding:20px;
+}
+
+.empty-hidden i{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+
+
+footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
+}
+
+#clearCompletedButton{
+    background:black;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#clearCompletedButton:hover{
+    background:#333;
+}
+
+#taskCount{
+    color:#555;
+}
