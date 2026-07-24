@@ -4,6 +4,11 @@ const taskList = document.getElementById('taskList');
 const hide = document.getElementById('empty-hidden');
 const taskCount = document.getElementById('taskCount');
 const clearCompletedButton = document.getElementById('clearCompletedButton');
+let filter = 'all';
+const active = document.getElementById('active');
+const completed = document.getElementById('completed');
+const all = document.getElementById('all');
+const mnarkAllCompleteButton = document.getElementById('markAllCompleteButton');
 
 class TaskObject {
   constructor(taskName, taskStatus) {
@@ -36,6 +41,13 @@ function showTasks() {
 
     if (count > 0) {
         tasks.forEach((task, index) => {
+         if (filter === "active" && task.taskStatus) {
+        return;
+    }
+
+    if (filter === "completed" && !task.taskStatus) {
+        return;
+    }
             const li = document.createElement('li');
 
             const tick = document.createElement('input');
@@ -61,6 +73,7 @@ function showTasks() {
 tick.addEventListener('change', function() {
 
     task.taskStatus = this.checked;
+    showTasks();
     if (this.checked) {
         this.parentElement.style.textDecoration = 'line-through';
         this.parentElement.style.color = 'red';
@@ -94,13 +107,35 @@ taskInput.addEventListener('keydown', function(event) {
     }
 });
 
+all.addEventListener("click", () => {
+    filter = "all";
+    showTasks();
+});
+
+active.addEventListener("click", () => {
+    filter = "active";
+    showTasks();
+});
+
+completed.addEventListener("click", () => {
+    filter = "completed";
+    showTasks();
+});
+
+markAllCompleteButton.addEventListener('click', function() {
+    tasks.forEach(task => {
+        task.taskStatus = true;
+    });
+    showTasks();
+});
+
 clearCompletedButton.addEventListener('click', function() {
     for (let i = tasks.length - 1; i >= 0; i--) {
         if (tasks[i].taskStatus) {
             tasks.splice(i, 1);
         }
     }
-    showTasks();d
+    showTasks();
 });
 
 document.addEventListener('keydown',function(event){
@@ -113,6 +148,7 @@ document.addEventListener('keydown',function(event){
     }
     showTasks();
 }); 
+
 
 showTasks();
 
