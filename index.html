@@ -14,18 +14,21 @@
         <p id="date"></p>
         </header>
     <div class="input-group">
+        <div class = 'input-wrapper'>
         <input type="text" class="form-control" placeholder="Add a new task" id="taskInput">
-        <button class="btn btn-primary" id="addTaskButton">Add<i class="fas fa-plus"></i></button>
+        <button class="btn btn-primary" id="addTaskButton"><i class="fas fa-plus"></i>
+        </button>
+        </div>
         </div>
         <div class="filter-container">
-        <span class="filter active" data-filter="all">All</span>
-        <span class="filter" data-filter="active">Active</span>
-        <span class="filter" data-filter="completed">Completed</span>
+        <span id="filter-active" data-filter="all">All</span>
+        <span id="filter-active" data-filter="active">Active</span>
+        <span id="filter-completed" data-filter="completed">Completed</span>
         </div>
         <div class = "tasks">
             <ul id="taskList"></ul>
         </div>
-        <div class="empty-hidden">
+        <div id="empty-hidden">
             <i class="fas fa-clipboard-list"></i>
             <p>No tasks to show</p>
         </div>
